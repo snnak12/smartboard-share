@@ -7,20 +7,106 @@
   <script src="/socket.io/socket.io.js"></script>
   <style>
     * { box-sizing: border-box; }
-    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; text-align: center; background: #1a1a2e; color: #fff; margin: 0; padding: 20px; }
-    .container { max-width: 900px; margin: 0 auto; }
-    .qr-box { background: #16213e; padding: 20px; border-radius: 12px; display: inline-block; margin-bottom: 20px; max-width: 360px; }
-    .qr-box img { width: 180px; height: 180px; border-radius: 8px; background: white; padding: 5px; }
-    .info-text { font-size: 13px; color: #cbd5e1; margin-top: 12px; line-height: 1.5; margin-bottom: 0; }
-    #viewer { margin-top: 20px; min-height: 400px; background: #0f3460; border-radius: 12px; padding: 20px; display: flex; align-items: center; justify-content: center; }
-    img.preview { max-width: 100%; max-height: 65vh; border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.5); }
-    iframe { width: 100%; height: 65vh; border: none; border-radius: 8px; background: white; }
-    .download-btn { display: inline-block; padding: 15px 30px; background: #e94560; color: white; text-decoration: none; font-size: 20px; border-radius: 8px; font-weight: bold; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      text-align: center;
+      background: #1a1a2e;
+      color: #fff;
+      margin: 0;
+      padding: 20px;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .qr-box {
+      background: #16213e;
+      padding: 20px;
+      border-radius: 12px;
+      display: inline-block;
+      margin-bottom: 20px;
+      max-width: 360px;
+    }
+    .qr-box img {
+      width: 180px;
+      height: 180px;
+      border-radius: 8px;
+      background: white;
+      padding: 5px;
+    }
+    .info-text {
+      font-size: 13px;
+      color: #cbd5e1;
+      margin-top: 12px;
+      line-height: 1.5;
+      margin-bottom: 0;
+    }
+    #viewer {
+      position: relative; /* Sağ üstteki butonun buraya göre hizalanması için */
+      margin-top: 20px;
+      min-height: 400px;
+      background: #0f3460;
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    img.preview {
+      max-width: 100%;
+      max-height: 65vh;
+      border-radius: 8px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    }
+    iframe {
+      width: 100%;
+      height: 65vh;
+      border: none;
+      border-radius: 8px;
+      background: white;
+    }
+    .download-btn {
+      display: inline-block;
+      padding: 15px 30px;
+      background: #e94560;
+      color: white;
+      text-decoration: none;
+      font-size: 20px;
+      border-radius: 8px;
+      font-weight: bold;
+    }
+    /* Sağ üst köşedeki estetik indir butonu */
+    .corner-download-btn {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 10;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #f8fafc;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+    .corner-download-btn:hover {
+      background: #e94560;
+      border-color: #e94560;
+      transform: translateY(-1px);
+    }
   </style>
 </head>
 <body>
   <div class="container">
-    <h2>📱 Telefondan Dosya Göndermek İçin QR Kodu Taratın</h2>
+    <h2> Telefondan Dosya Göndermek İçin QR Kodu Taratın</h2>
     <div class="qr-box">
       <img id="qr" src="" alt="QR Yükleniyor...">
       <p class="info-text">Bu sistem Hakan Koç tarafından yapılmıştır. Gönderilen dosyalar herhangi bir yerde kaydedilmez veya saklanmaz.</p>
@@ -44,11 +130,12 @@
     // Telefondan Dosya Yüklendiğinde Anında Çalışır
     socket.on('new-file', (file) => {
       const viewer = document.getElementById('viewer');
+      const cornerBtn = `<a class="corner-download-btn" href="${file.url}" download="${file.name}">⬇ İndir</a>`;
       
       if (file.type.startsWith('image/')) {
-        viewer.innerHTML = `<img class="preview" src="${file.url}" alt="${file.name}">`;
+        viewer.innerHTML = `${cornerBtn}<img class="preview" src="${file.url}" alt="${file.name}">`;
       } else if (file.type === 'application/pdf') {
-        viewer.innerHTML = `<iframe src="${file.url}"></iframe>`;
+        viewer.innerHTML = `${cornerBtn}<iframe src="${file.url}"></iframe>`;
       } else {
         viewer.innerHTML = `<a class="download-btn" href="${file.url}" download="${file.name}">📥 ${file.name} İndir</a>`;
       }
