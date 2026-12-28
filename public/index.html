@@ -9,8 +9,9 @@
     * { box-sizing: border-box; }
     body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; text-align: center; background: #1a1a2e; color: #fff; margin: 0; padding: 20px; }
     .container { max-width: 900px; margin: 0 auto; }
-    .qr-box { background: #16213e; padding: 20px; border-radius: 12px; display: inline-block; margin-bottom: 20px; }
+    .qr-box { background: #16213e; padding: 20px; border-radius: 12px; display: inline-block; margin-bottom: 20px; max-width: 360px; }
     .qr-box img { width: 180px; height: 180px; border-radius: 8px; background: white; padding: 5px; }
+    .info-text { font-size: 13px; color: #cbd5e1; margin-top: 12px; line-height: 1.5; margin-bottom: 0; }
     #viewer { margin-top: 20px; min-height: 400px; background: #0f3460; border-radius: 12px; padding: 20px; display: flex; align-items: center; justify-content: center; }
     img.preview { max-width: 100%; max-height: 65vh; border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.5); }
     iframe { width: 100%; height: 65vh; border: none; border-radius: 8px; background: white; }
@@ -22,7 +23,7 @@
     <h2>📱 Telefondan Dosya Göndermek İçin QR Kodu Taratın</h2>
     <div class="qr-box">
       <img id="qr" src="" alt="QR Yükleniyor...">
-      <p id="upload-url-text" style="font-size:12px; color:#aaa; margin-top:8px;"></p>
+      <p class="info-text">Bu sistem Hakan Koç tarafından yapılmıştır. Gönderilen dosyalar herhangi bir yerde kaydedilmez veya saklanmaz.</p>
     </div>
     
     <div id="viewer">
@@ -38,7 +39,6 @@
       .then(res => res.json())
       .then(data => {
         document.getElementById('qr').src = data.qrImage;
-        document.getElementById('upload-url-text').innerText = data.uploadUrl;
       });
 
     // Telefondan Dosya Yüklendiğinde Anında Çalışır
