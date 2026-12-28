@@ -47,7 +47,7 @@ app.post('/upload', upload.single('file'), (req, res) => {
   
   const fileData = {
     url: `/uploads/${req.file.filename}`,
-    name: req.file.originalname,
+    name: Buffer.from(file.originalname, 'latin1').toString('utf8'),
     type: req.file.mimetype
   };
 
