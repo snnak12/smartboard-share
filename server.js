@@ -45,11 +45,11 @@ app.get('/api/qr', async (req, res) => {
 app.post('/upload', upload.single('file'), (req, res) => {
   if (!req.file) return res.status(400).send('Dosya seçilmedi.');
   
-  const fileData = {
-    url: `/uploads/${req.file.filename}`,
-    name: Buffer.from(file.originalname, 'latin1').toString('utf8'),
-    type: req.file.mimetype
-  };
+const fileData = {
+  url: `/uploads/${req.file.filename}`,
+  name: Buffer.from(req.file.originalname, 'latin1').toString('utf8'),
+  type: req.file.mimetype
+};
 
   // Bağlı tüm akıllı tahta ekranlarına "yeni dosya geldi" sinyali fırlat
   io.emit('new-file', fileData);
